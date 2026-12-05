@@ -1,4 +1,9 @@
 import streamlit as st
+import logging
+from ai_recommender import recommend_songs
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 from playlist_logic import (
     DEFAULT_PROFILE,
@@ -293,6 +298,89 @@ def render_playlist(label, songs):
         )
 
 
+def ai_recommendation_section(playlists):
+    """Render AI-powered music recommendations."""
+
+    st.header("AI Music Recommendations")
+
+    st.write(
+        "Describe the type of music you want, and our AI "
+        "will recommend songs from your music library."
+    )
+
+    query = st.text_input(
+        "What would you like to listen to?",
+        placeholder="Energetic music for an intense gym workout",
+        key="ai_music_query",
+        max_chars=500
+    )
+
+    top_k = st.slider(
+        "Number of recommendations",
+        min_value=1,
+        max_value=10,
+        value=5,
+        key="ai_top_k"
+    )
+
+    if st.button("Generate AI Recommendations"):
+
+        try:
+            with st.spinner("AI is analyzing your request..."):
+                results = recommend_songs(
+                    query,
+                    playlists,
+                    top_k=top_k
+                )
+
+            if not results:
+                st.warning(
+                    "No suitable songs found. "
+                    "Try changing your request."
+                )
+                return
+
+            st.success(
+                f"Found {len(results)} song recommendations!"
+            )
+
+            for index, result in enumerate(results, 1):
+                song = result["song"]
+
+                with st.container(border=True):
+                    st.subheader(
+                        f"{index}. {song['title']}"
+                    )
+
+                    st.write(f"Artist: {song['artist']}")
+                    st.write(result["explanation"])
+
+                    st.metric(
+                        "Semantic similarity",
+                        f"{result['similarity']:.4f}"
+                    )
+
+                    st.progress(
+                        max(0.0, min(1.0, result["similarity"]))
+                    )
+
+            st.caption(
+                "Similarity measures semantic relevance, "
+                "not guaranteed accuracy or confidence. "
+                "Recommendations are based on song metadata."
+            )
+
+        except ValueError as error:
+            st.warning(str(error))
+
+        except Exception:
+            logger.exception("AI recommendation failed")
+            st.error(
+                "The AI recommendation system encountered "
+                "an error. Please try again."
+            )
+
+
 def lucky_section(playlists):
     """Render the lucky pick controls and result."""
     st.header("Lucky pick")
@@ -376,12 +464,17 @@ def clear_controls():
 
 
 def main():
-    st.set_page_config(page_title="Playlist Chaos", layout="wide")
-    st.title("Playlist Chaos")
+    st.set_page_config(
+        page_title="Playlist Chaos AI",
+        layout="wide"
+    )
+
+    st.title("Playlist Chaos AI")
 
     st.write(
-        "An AI assistant tried to build a smart playlist engine. "
-        "The code runs, but the behavior is a bit unpredictable."
+        "An AI-powered music recommendation application "
+        "combining semantic search, mood classification, "
+        "and reliability guardrails."
     )
 
     init_state()
@@ -395,6 +488,8 @@ def main():
     base_playlists = build_playlists(songs, profile)
     merged_playlists = merge_playlists(base_playlists, {})
 
+    ai_recommendation_section(merged_playlists)
+    st.divider()
     playlist_tabs(merged_playlists)
     st.divider()
     lucky_section(merged_playlists)
