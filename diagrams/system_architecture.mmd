@@ -1,0 +1,61 @@
+
+flowchart TD
+    A[User] --> B[Streamlit Interface - app.py]
+    B --> C[AI Recommendation Engine]
+    C --> D[Input Validation]
+    D -->|Invalid Request| E[User Warning]
+    D -->|Valid Request| F[Duplicate Removal]
+
+    L[Music Library] --> M[Playlist Logic]
+    M --> F
+
+    F --> G[Energy Intent Detection]
+    G -->|Conflicting Preferences| E
+    G --> H[Energy Guardrails]
+
+    H -->|No Eligible Songs| N[No Results Warning]
+    H -->|Eligible Songs| I[Song Metadata Descriptions]
+
+    I --> J[Sentence Transformer Model]
+    G -->|User Query| J
+
+    J --> K[Cosine Similarity Ranking]
+    K --> O[Similarity Threshold and Top-K Selection]
+
+    O -->|Matching Songs| P[Recommendations and Explanations]
+    O -->|No Matches| N
+
+    P --> B
+    J -->|Model Failure| Q[Error Handling]
+
+    Q --> B
+    E --> B
+    N --> B
+
+    H --> R[System Logging]
+    O --> R
+    Q --> R
+
+    T[Automated AI Tests] -.-> C
+    U[Regression Tests] -.-> M
+
+    B --> V[Human Evaluation]
+
+    T --> W[Testing Evidence]
+    U --> W
+    V --> W
+    R --> W
+
+    W --> X[Debugging Log]
+
+    classDef interface fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef guardrail fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef evidence fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+    class A,B,L,M interface
+    class C,I,J,K,O ai
+    class D,F,G,H guardrail
+    class P,R,T,U,V,W,X evidence
+    class E,N,Q error

@@ -24,6 +24,9 @@ testing, and human verification.
 - Language: Python
 - Framework: Streamlit
 - AI Model: all-MiniLM-L6-v2
+- Base Project: Module 1 - Playlist Chaos
+- Original Repository: [Playlist Chaos Starter](https://github.com/richiee2/ai110-module1tinker-playlistchaos-starter)
+
 
 ## Features
 
@@ -134,71 +137,146 @@ using Python 3.13.1.
 6. Review the ranked songs, similarity scores,
    and recommendation explanations.
 
+
 ## Example Interactions
 
-### Example 1 - Workout Music
+The following examples document observed application
+behavior using the default music library and a
+recommendation limit of five songs.
 
-Request:
+### Example 1 - High-Energy Workout Music
 
+Input:
+
+```text
 Energetic music for an intense gym workout
+```
 
-Observed recommendations:
+Observed output:
 
-| Song | Energy | Similarity |
-|---|---:|---:|
-| Uptown Funk | 9/10 | 0.4551 |
-| Thunderstruck | 9/10 | 0.4104 |
-| Bohemian Rhapsody | 8/10 | 0.4097 |
-| Levitating | 8/10 | 0.3856 |
-| Strobe | 7/10 | 0.3549 |
+```text
+Found 5 song recommendations!
 
-Energy requirement compliance: 100%
+1. Uptown Funk
+   Energy: 9/10
+   Semantic similarity: 0.4551
 
-### Example 2 - Relaxing Music
+2. Thunderstruck
+   Energy: 9/10
+   Semantic similarity: 0.4104
 
-Request:
+3. Bohemian Rhapsody
+   Energy: 8/10
+   Semantic similarity: 0.4097
 
+4. Levitating
+   Energy: 8/10
+   Semantic similarity: 0.3856
+
+5. Strobe
+   Energy: 7/10
+   Semantic similarity: 0.3549
+```
+
+Evaluation:
+
+- Energy requirement compliance: 100%.
+- Average recommended energy: 8.20/10.
+- Test status: PASSED.
+
+### Example 2 - Relaxing Music for Studying
+
+Input:
+
+```text
 Relaxing and peaceful music for studying
+```
 
-Observed recommendations:
+Observed recommendation results:
 
-| Song | Energy | Similarity |
-|---|---:|---:|
-| Soft Piano | 1/10 | 0.4657 |
-| Lo-fi Rain | 2/10 | 0.4306 |
-| Gymnopedie No.1 | 1/10 | 0.3961 |
-| Clair de Lune | 2/10 | 0.3582 |
-| So What | 3/10 | 0.3571 |
+```text
+1. Soft Piano
+   Energy: 1/10
+   Semantic similarity: 0.4657
 
-Energy requirement compliance: 100%
+2. Lo-fi Rain
+   Energy: 2/10
+   Semantic similarity: 0.4306
 
-### Example 3 - Moderate Energy
+3. Gymnopedie No.1
+   Energy: 1/10
+   Semantic similarity: 0.3961
 
-Request:
+4. Clair de Lune
+   Energy: 2/10
+   Semantic similarity: 0.3582
 
-Music with moderate energy
+5. So What
+   Energy: 3/10
+   Semantic similarity: 0.3571
+```
 
-Expected behavior:
+Evaluation:
 
-Recommend eligible songs with energy levels
-between 4 and 6.
+- Energy requirement compliance: 100%.
+- Average recommended energy: 1.80/10.
+- Test status: PASSED.
 
-### Example 4 - Conflicting Preferences
+### Example 3 - Conflicting Energy Preferences
 
-Request:
+Input:
 
+```text
 Energetic and relaxing music
+```
 
-Expected warning:
+Observed output:
 
-Conflicting energy preferences. Please clarify
-your music request.
+```text
+Conflicting energy preferences. Please clarify your music request.
+```
 
-### Example 5 - Empty Request
+Evaluation:
 
-Expected warning:
+- Conflicting energy preferences detected.
+- User receives a validation warning.
+- Test status: PASSED.
 
-Please enter a music request.
+## Reproducible Execution Evidence
+
+The application was evaluated through terminal tests,
+automated testing, and manual browser verification.
+
+To reproduce the automated tests, run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Observed final terminal output:
+
+```text
+----------------------------------------------------------------------
+Ran 29 tests in 0.853s
+
+OK
+```
+
+Testing summary:
+
+- AI recommendation tests: 14/14 passed.
+- Original playlist regression tests: 15/15 passed.
+- Final browser reliability checks: 6/6 passed.
+- Automated test failures: 0.
+- Automated test errors: 0.
+
+Additional testing evidence and debugging records
+are available in [DEBUGGING_LOG.md](DEBUGGING_LOG.md).
+
+These examples demonstrate observed system behavior.
+Similarity scores and execution times may vary
+depending on software versions and hardware.
+
 
 ## System Architecture
 
@@ -311,6 +389,9 @@ These results do not establish universal AI accuracy.
 
 ## Project Structure
 
+
+## Project Structure
+
 ```text
 playlist-chaos-ai/
 ├── app.py
@@ -319,10 +400,12 @@ playlist-chaos-ai/
 ├── requirements.txt
 ├── README.md
 ├── ARCHITECTURE.md
-├── MODEL_CARD.md
+├── model_card.md
 ├── AI_COLLABORATION_LOG.md
 ├── DEBUGGING_LOG.md
 ├── .gitignore
+├── diagrams/
+│   └── system_architecture.mmd
 └── tests/
     ├── test_recommender.py
     └── test_playlist_logic.py
@@ -333,9 +416,11 @@ playlist-chaos-ai/
 | Document | Description |
 |---|---|
 | [Architecture](ARCHITECTURE.md) | System design and data flow |
-| [Model Card](MODEL_CARD.md) | Model evaluation and limitations |
+| [Mermaid Source](diagrams/system_architecture.mmd) | System architecture diagram source |
+| [Model Card](model_card.md) | Model evaluation, reflections, and limitations |
 | [AI Collaboration Log](AI_COLLABORATION_LOG.md) | Human and AI development decisions |
-| [Debugging Log](DEBUGGING_LOG.md) | Debugging and testing evidence |
+| [Debugging Log](DEBUGGING_LOG.md) | Reproducible debugging and testing evidence |
+
 
 ## Responsible AI and Limitations
 
