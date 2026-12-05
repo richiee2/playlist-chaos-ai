@@ -16,6 +16,11 @@ The application combines semantic similarity, deterministic
 energy guardrails, transparent explanations, automated
 testing, and human verification.
 
+## Original Project Attribution
+
+The original Playlist Chaos application was developed collaboratively with a classmate during a previous course. This repository retains the original Git commit history, which accounts for the additional contributor displayed on GitHub.
+
+The current Applied AI Sysyem extension, including the AI recommendation functionality, energy guardrails, automated testing, model card, and updated documentation, was completed individually by me with AI assistance for the CodePath assignment.
 ## Project Information
 
 - Course: CodePath AI110
